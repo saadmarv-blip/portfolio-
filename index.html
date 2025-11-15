@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saad ElDin Ahmed - Data Analyst Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 5%;
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #00d4ff, #ff00ea);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.2), transparent);
+            border-radius: 50%;
+            top: -200px;
+            right: -200px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 0, 234, 0.2), transparent);
+            border-radius: 50%;
+            bottom: -150px;
+            left: -150px;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-30px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, #00d4ff, #ff00ea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero h2 {
+            font-size: 2rem;
+            color: #a0a0a0;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            line-height: 1.8;
+            color: #c0c0c0;
+            animation: fadeInUp 1.4s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(90deg, #00d4ff, #ff00ea);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            animation: fadeInUp 1.6s ease;
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 212, 255, 0.5);
+        }
+
+        /* Sections */
+        section {
+            padding: 6rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(90deg, #00d4ff, #ff00ea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text {
+            line-height: 1.8;
+            font-size: 1.1rem;
+            color: #c0c0c0;
+        }
+
+        .about-text h3 {
+            color: #00d4ff;
+            margin: 1.5rem 0 1rem;
+            font-size: 1.5rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .contact-item:hover {
+            background: rgba(0, 212, 255, 0.1);
+            transform: translateX(10px);
+        }
+
+        .contact-item a {
+            color: #00d4ff;
+            text-decoration: none;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 212, 255, 0.3);
+            border-color: #00d4ff;
+        }
+
+        .skill-card h3 {
+            color: #ff00ea;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .skill-card ul {
+            list-style: none;
+            line-height: 2;
+        }
+
+        .skill-card li::before {
+            content: "▹ ";
+            color: #00d4ff;
+            font-weight: bold;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s;
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(255, 0, 234, 0.4);
+            border-color: #ff00ea;
+        }
+
+        .project-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #00d4ff, #ff00ea);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: left 0.5s;
+        }
+
+        .project-card:hover .project-image::after {
+            left: 100%;
+        }
+
+        .project-content {
+            padding: 2rem;
+        }
+
+        .project-content h3 {
+            color: #00d4ff;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .project-content p {
+            color: #c0c0c0;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            background: rgba(0, 212, 255, 0.2);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: #00d4ff;
+            border: 1px solid #00d4ff;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a1f3a 0%, #0a0e27 100%);
+            margin: 2% auto;
+            padding: 0;
+            border: 2px solid #00d4ff;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 900px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideIn 0.4s ease;
+            box-shadow: 0 20px 60px rgba(0, 212, 255, 0.3);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            background: linear-gradient(90deg, #00d4ff, #ff00ea);
+            padding: 2rem;
+            border-radius: 18px 18px 0 0;
+            position: relative;
+        }
+
+        .modal-header h2 {
+            color: #fff;
+            margin: 0;
+            font-size: 2rem;
+            text-align: left;
+            background: none;
+            -webkit-text-fill-color: #fff;
+        }
+
+        .close {
+            position: absolute;
+            right: 2rem;
+            top: 2rem;
+            color: #fff;
+            font-size: 2.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            line-height: 1;
+        }
+
+        .close:hover {
+            transform: rotate(90deg);
+            color: #ff0000;
+        }
+
+        .modal-body {
+            padding: 2.5rem;
+        }
+
+        .modal-section {
+            margin-bottom: 2rem;
+        }
+
+        .modal-section h3 {
+            color: #00d4ff;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .modal-section p, .modal-section ul {
+            color: #c0c0c0;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .modal-section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .modal-section li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .modal-section li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #00d4ff;
+            font-weight: bold;
+        }
+
+        .dashboard-preview {
+            width: 100%;
+            background: #000;
+            border-radius: 15px;
+            margin: 1.5rem 0;
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            overflow: hidden;
+        }
+
+        .dashboard-preview img {
+            width: 100%;
+            height: auto;
+            display: block;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .dashboard-preview img:hover {
+            transform: scale(1.02);
+        }
+
+        .dashboard-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .dashboard-gallery img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .dashboard-gallery img:hover {
+            transform: scale(1.05);
+            border-color: #00d4ff;
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.5);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .stat-box {
+            background: rgba(0, 212, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            text-align: center;
+        }
+
+        .stat-box h4 {
+            color: #ff00ea;
+            margin-bottom: 0.5rem;
+            font-size: 2rem;
+        }
+
+        .stat-box p {
+            color: #c0c0c0;
+            font-size: 0.9rem;
+        }
+
+        .tools-used {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .tool-badge {
+            background: rgba(255, 0, 234, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            color: #ff00ea;
+            border: 1px solid #ff00ea;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(10, 14, 39, 0.95);
+            padding: 2rem;
+            text-align: center;
+            color: #a0a0a0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero h2 {
+                font-size: 1.5rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            nav ul {
+                gap: 1.5rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Saad ElDin Ahmed Saad</h1>
+            <h2>Freelance Data Analyst</h2>
+            <p>Transforming raw data into actionable business insights through advanced analytics, visualization, and storytelling. Specialized in Python, SQL, Power BI, and Excel.</p>
+            <a href="#projects" class="cta-button">View My Work</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2>About Me</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>I'm a detail-oriented and self-motivated freelance data analyst with a solid academic background in commerce and strong technical training. I specialize in turning complex datasets into clear, actionable insights that drive business decisions.</p>
+                
+                <h3>🎓 Education</h3>
+                <p><strong>Bachelor of Commerce</strong> - Ain Shams University, Egypt</p>
+                
+                <h3>📜 Certifications</h3>
+                <p>• Data Analysis Diploma (3 Months) - American Council for Professional Studies<br>
+                • Python for Data Analysis - Specialized Course (Ongoing)</p>
+                
+                <h3>🌍 Languages</h3>
+                <p>Arabic: Native | English: Very Good</p>
+            </div>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <span>📧</span>
+                    <a href="mailto:saadahmedva55@gmail.com">saadahmedva55@gmail.com</a>
+                </div>
+                <div class="contact-item">
+                    <span>📱</span>
+                    <span>01097436074</span>
+                </div>
+                <div class="contact-item">
+                    <span>💼</span>
+                    <a href="https://www.linkedin.com/in/saad-eldin-ahmed-saad-083255387/" target="_blank">LinkedIn Profile</a>
+                </div>
+                <div class="contact-item">
+                    <span>📍</span>
+                    <span>Cairo, Egypt</span>
+                </div>
+                <div class="contact-item">
+                    <span>🎂</span>
+                    <span>4 July 2000</span>
+                </div>
+                <div class="contact-item">
+                    <span>🎖️</span>
+                    <span>Military Service: Completed</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <h2>Skills & Tools</h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <h3>💻 Programming</h3>
+                <ul>
+                    <li>Python (Pandas, NumPy)</li>
+                    <li>SQL (MySQL, PostgreSQL)</li>
+                    <li>DAX</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <h3>📊 Data Visualization</h3>
+                <ul>
+                    <li>Power BI</li>
+                    <li>Matplotlib</li>
+                    <li>Seaborn</li>
+                    <li>Excel Charts</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <h3>🔧 Tools & Software</h3>
+                <ul>
+                    <li>Microsoft Excel</li>
+                    <li>Power Query</li>
+                    <li>Pivot Tables</li>
+                    <li>PowerPoint</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <h3>🎨 Design Tools</h3>
+                <ul>
+                    <li>Figma</li>
+                    <li>Color Hunt</li>
+                    <li>Falcon Icons</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <h3>📈 Analytics Skills</h3>
+                <ul>
+                    <li>Data Cleaning</li>
+                    <li>KPI Tracking</li>
+                    <li>Trend Analysis</li>
+                    <li>Report Generation</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <h3>🤝 Soft Skills</h3>
+                <ul>
+                    <li>Problem Solving</li>
+                    <li>Time Management</li>
+                    <li>Client Communication</li>
+                    <li>Analytical Thinking</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <h2>Featured Projects</h2>
+        <div class="projects-grid">
+            <!-- Project 1: HR Dashboard -->
+            <div class="project-card" onclick="openModal('hr')">
+                <div class="project-image">👥</div>
+                <div class="project-content">
+                    <h3>HR Analytics Dashboard</h3>
+                    <p>Comprehensive human resources analysis covering salary distribution, branch performance, gender demographics, and employment types across Egyptian cities. Designed to support strategic HR decision-making.</p>
+                    <div class="project-tags">
+                        <span class="tag">Power BI</span>
+                        <span class="tag">DAX</span>
+                        <span class="tag">HR Analytics</span>
+                        <span class="tag">Figma</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2: HSE Dashboard -->
+            <div class="project-card" onclick="openModal('hse')">
+                <div class="project-image">🛡️</div>
+                <div class="project-content">
+                    <h3>HSE Safety Analysis Dashboard</h3>
+                    <p>Health, Safety, and Environment incident tracking system analyzing accident patterns, locations, types, and timing. Features trend analysis showing safety improvement over time with actionable insights.</p>
+                    <div class="project-tags">
+                        <span class="tag">Power BI</span>
+                        <span class="tag">Safety Analytics</span>
+                        <span class="tag">Time Series</span>
+                        <span class="tag">Arabic UI</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 3: Sales Dashboard -->
+            <div class="project-card" onclick="openModal('sales')">
+                <div class="project-image">💰</div>
+                <div class="project-content">
+                    <h3>Sales Performance Dashboard</h3>
+                    <p>Dynamic sales analytics covering multiple product categories, suppliers, and sales channels. Tracks revenue trends, item type distribution, and year-over-year growth with detailed supplier performance metrics.</p>
+                    <div class="project-tags">
+                        <span class="tag">Power BI</span>
+                        <span class="tag">Sales Analytics</span>
+                        <span class="tag">KPIs</span>
+                        <span class="tag">Data Modeling</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 4: InDrive Dashboard -->
+            <div class="project-card" onclick="openModal('indrive')">
+                <div class="project-image">🚗</div>
+                <div class="project-content">
+                    <h3>InDrive Operations Analytics</h3>
+                    <p>Ride-sharing operations dashboard analyzing trip completion rates, driver performance, regional revenue, and delivery times. Includes cancellation and delay analysis with payment method tracking.</p>
+                    <div class="project-tags">
+                        <span class="tag">Power BI</span>
+                        <span class="tag">Operations</span>
+                        <span class="tag">Performance Metrics</span>
+                        <span class="tag">Logistics</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 5: Faculty Dashboard -->
+            <div class="project-card" onclick="openModal('faculty')">
+                <div class="project-image">🎓</div>
+                <div class="project-content">
+                    <h3>Faculty Analytics Dashboard</h3>
+                    <p>Educational institution analytics covering faculty performance, student metrics, and academic operations. Designed to support data-driven decision-making in higher education environments.</p>
+                    <div class="project-tags">
+                        <span class="tag">Power BI</span>
+                        <span class="tag">Education</span>
+                        <span class="tag">Academic Analytics</span>
+                        <span class="tag">KPIs</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2>Let's Work Together</h2>
+        <div style="text-align: center; max-width: 700px; margin: 0 auto;">
+            <p style="font-size: 1.2rem; color: #c0c0c0; margin-bottom: 2rem; line-height: 1.8;">
+                I'm currently available for freelance projects and full-time opportunities. Whether you need data analysis, dashboard development, or business intelligence solutions, I'd love to hear from you!
+            </p>
+            <a href="mailto:saadahmedva55@gmail.com" class="cta-button">Get In Touch</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Saad ElDin Ahmed Saad. All Rights Reserved.</p>
+        <p>Built with passion for data and design 📊✨</p>
+    </footer>
+
+    <!-- Modals -->
+    <!-- HR Dashboard Modal -->
+    <div id="hrModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="close" onclick="closeModal('hr')">&times;</span>
+                <h2>👥 HR Analytics Dashboard</h2>
+            </div>
+            <div class="modal-body">
+                <div class="dashboard-preview">
+                    <img src="https://i.ibb.co/Lf17XkT/1-page-0001.jpg" alt="HR Dashboard Preview" onclick="window.open(this.src, '_blank')">
+                </div>
+                
+                <div class="modal-section">
+                    <h3>🎯 Project Overview</h3>
+                    <p>A comprehensive Human Resources analytics dashboard designed to provide strategic insights into workforce distribution, compensation analysis, and demographic patterns across multiple Egyptian cities and departments.</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <h4>9M EGP</h4>
+                        <p>Total Salary Budget</p>
+                    </div>
+                    <div class="stat-box">
+                        <h4>1,000</h4>
+                        <p>Total Employees</p>
+                    </div>
+                    <div class="stat-box">
+                        <h4>10</h4>
+                        <p>Departments Analyzed</p>
+                    </div>
+                    <div class="stat-box">
+                        <h4>5</h4>
+                        <p>Cities Covered</p>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <h3>🔍 Key Insights & Analysis</h3>
+                    <ul>
+                        <li>Finance department has the highest number of branches (166) with total compensation of 1.57M EGP</li>
+                        <li>Cairo leads in both employee count (21.3%) and total salary expenditure (2M EGP)</li>
+                        <li>Gender distribution shows 67% male and 33% female employees across all positions</li>
+                        <li>Employment type split: 53% Part-Time vs 47% Full-Time workers</li>
+                        <li>Manager and Supervisor positions represent 33% of the workforce</li>
+                    </ul>
+                </div>
+
+                <div class="modal-section">
+                    <h3>🧹 Data Processing & Cleaning</h3>
+                    <ul>
+                        <li>Raw HR data cleaned and transformed using <strong>Power Query</strong></li>
+                        <li>Data validation and type conversion performed with <strong>Python (Pandas)</strong></li>
+                        <li>Removed duplicates, handled missing values, and standardized naming conventions</li>
+                        <li>Created calculated columns for salary percentages and demographic ratios</li>
+                        <li>Established relationships between employee, department, and branch tables</li>
+                    </ul>
+                </div>
+
+                <div class="modal-section">
+                    <h3>🛠️ Tools & Technologies Used</h3>
+                    <div class="tools-used">
+                        <span class="tool-badge">Power BI</span>
+                        <span class="tool-badge">Power Query</span>
+                        <span class="tool-badge">Python (Pandas)</span>
+                        <span class="tool-badge">DAX</span>
+                        <span class="tool-badge">Figma</span>
+                        <span class="tool-badge">Color Hunt</span>
+                        <span class="tool-badge">Falcon Icons</span>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <h3>💼 Business Impact</h3>
+                    <p>This dashboard enables HR managers to make data-driven decisions regarding resource allocation, compensation planning, and workforce diversity initiatives. The insights help identify cost centers and optimize departmental budgets effectively.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HSE Dashboard Modal -->
+    <div id="hseModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="close" onclick="closeModal('hse')">&times;</span>
+                <h2>🛡️ HSE Safety Analysis Dashboard</h2>
+            </div>
+            <div class="modal-body">
+                <div class="dashboard-gallery">
+                    <img src="https://i.ibb.co/0jf4VXWb/hse-2-page-0001.jpg" alt="HSE Dashboard Page 1" onclick="window.open(this.src, '_blank')">
+                    <img src="https://i.ibb.co/fdDN6WqZ/hse-2-page-0002.jpg" alt="HSE Dashboard Page 2" onclick="window.open(this.src, '_blank')">
+                </div>
+                
+                <div class="modal-section">
+                    <h3>🎯 Project Overview</h3>
+                    <p>A comprehensive Health, Safety, and Environment (HSE) dashboard tracking workplace incidents, analyzing accident patterns, and monitoring safety performance trends. Designed to enhance workplace safety and reduce incident rates.</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <h4>1,000</h4>
+                        <p>Total Incidents Tracked</p>
+                    </div>
+                    <div class="stat-box">
+                        <h4>348</h4>
+                        <p>Morning Shift Incidents</p>
+                    </div>
+                    <div class="stat-box">
+                        <h4>35%</h4>
+                        <p>Morning Incident Rate</p>
+                    </div>
+                    <div class="stat-box">
+                        <h4>↓ Trend</h4>
+                        <p>Decreasing Incidents</p>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <h3>🔍 Key Insights & Analysis</h3>
+                    <ul>
+                        <li>Morning shifts (348 incidents) show highest accident frequency compared to evening and midnight</li>
+                        <li>Storage warehouse (222) and construction site (216) are the highest-risk locations</li>
+                        <li>Pressure-related incidents (162) lead accident type categories</li>
+                        <li>Near-miss incidents (207) and fatal accidents (203) show concerning patterns</li>
+                        <li>Positive trend: Gradual decrease in incidents during second half of the year</li>
+                        <li>Storage department (220) requires immediate safety interventions</li>
+                    </ul>
+                </div>
+
+                <div class="modal-section">
+                    <h3>🧹 Data Processing & Cleaning</h3>
+                    <ul>
+                        <li>Incident data extracted from multiple sources and unified using <strong>Power Query</strong></li>
+                        <li>Date/time standardization and parsing performed with <strong>Python (Pandas)</strong></li>
+                        <li>Arabic text data cleaned and normalized for consistent analysis</li>
+                        <li>Created time-based categorizations (shift periods, quarters, months)</li>
+                        <li>Incident severity classification and risk scoring implemented</li>
+                        <li>Handled missing location and department data through lookup tables</li>
+                    </ul>
+                </div>
+
+                <div class="modal-section">
+                    <h3>🛠️ Tools & Technologies Used</h3>
+                    <div class="tools-used">
+                        <span class="tool-badge">Power BI</span>
+                        <span class="tool-badge">Power Query</span>
+                        <span class="tool-badge">Python (Pandas)</span>
+                        <span class="tool-badge">DAX</span>
+                        <span class="tool-badge">Time Series Analysis</span>
+                        <span class="tool-badge">Arabic Localization</span>
+                        <span class="tool-badge">Figma</span>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <h3>💼 Business Impact</h3>
+                    <p>The dashboard successfully highlights high-risk areas and time periods, enabling proactive safety measures. The decreasing trend in Q3-Q4 validates the effectiveness of implemented safety protocols and training programs, potentially saving lives and reducing operational costs.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sales Dashboard Modal -->
+    <div id="salesModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="close" onclick="closeModal('sales')">&times;</span>
+                <h2>💰 Sales Performance Dashboard</h2>
+            </div>
+            <div class="modal-body">
+                <div class="dashboard-preview">
+                    <img src="https://i.ibb.co/N6tfVP1B/sales-2-page-0001.jpg" alt="Sales Dashboard Preview" onclick="window.open(this.src, '_blank')">
+                </div>
+                
+                <div class="modal-section">
+                    <h3>🎯 Project Overview</h3>
+                    <p>A dynamic sales analytics dashboard tracking multi-channel revenue streams, supplier performance, product category distribution, and year-over-year growth trends for beverage and retail products.</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <h4>1.23M</h4>
+                        <p>Total Sales (2024-2025)</p>
+                    </div>
+                    <div class="stat-box">
+                        <h4>67.22%</h4>
+                        <p>Warehouse Sales</p>
+                    </div>
+                    <div class="stat-box">
+                        <h4>812K</h4>
+                        <p>Beer Category Revenue</p>
+                    </div>
+                    <div class="stat-box">
+                        <h4>12</h4>
+                        <p>Major Suppliers</p>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <h3>🔍 Key Insights & Analysis</h3>
+                    <ul>
+                        <li>Warehouse channel dominates with 67.22% of total sales, followed by retail (16.66%)</li>
+                        <li>Crown Imports leads supplier performance with 201K in sales</li>
+                        <li>Beer category generates 812K (66% of revenue), followed by women care products (238K)</li>
+                        <li>Shaan product line contributes 1.18M (96.5%) of total product sales</li>
+                        <li>2024 sales (1.23M) show strong performance, with 2025 tracking at 638K mid-year</li>
+                        <li>Top 3 suppliers (Crown, Anheuser Busch, Miller) account for 40% of total revenue</li>
+                    </ul>
+                </div>
+
+                <div class="modal-section">
+                    <h3>🧹 Data Processing & Cleaning</h3>
+                    <ul>
+                        <li>Sales transaction data consolidated from multiple CSV files using <strong>Power Query</strong></li>
+                        <li>Data type conversions and currency formatting standardized with <strong>Python (Pandas)</strong></li>
+                        <li>Removed negative values and invalid transactions from dataset</li>
+                        <li>Product names and supplier information normalized for consistency</li>
+                        <li>Date columns parsed and fiscal year calculations implemented</li>
+                        <li>Created product hierarchy (Category → Item Type → Product Name)</li>
+                        <li>Channel classification logic applied for retail vs warehouse vs transfer</li>
+                    </ul>
+                </div>
+
+                <div class="modal-section">
+                    <h3>🛠️ Tools & Technologies Used</h3>
+                    <div class="tools-used">
+                        <span class="tool-badge">Power BI</span>
+                        <span class="tool-badge">Power Query</span>
+                        <span class="tool-badge">Python (Pandas)</span>
+                        <span class="tool-badge">DAX</span>
+                        <span class="tool-badge">Data Modeling</span>
+                        <span class="tool-badge">Excel</span>
+                        <span class="tool-badge">Figma</span>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <h3>💼 Business Impact</h3>
+                    <p>This dashboard empowers sales managers to optimize inventory allocation, identify underperforming products, and negotiate better terms with top suppliers. The multi-channel analysis helps balance distribution strategies between warehouse bulk sales and retail operations.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- InDrive Dashboard Modal -->
+    <div id="indriveModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="close" onclick="closeModal('indrive')">&times;</span>
+                <h2>🚗 InDrive Operations Analytics</h2>
+            </div>
+            <div class="modal-body">
+                <div class="dashboard-gallery">
+                    <img src="https://i.ibb.co/v4HRG5s5/page-0001.jpg" alt="InDrive Dashboard Page 1" onclick="window.open(this.src, '_blank')">
+                    <img src="https://i.ibb.co/dsRDHS06/page-0002.jpg" alt="InDrive Dashboard Page 2" onclick="window.open(this.src, '_blank')">
+                    <img src="https://i.ibb.co/pv8PGP2t/page-0003.jpg" alt="InDrive Dashboard Page 3" onclick="window.open(this.src, '_blank')">
+                    <img src="https://i.ibb.co/VpvjnR7x/page-0004.jpg" alt="InDrive Dashboard Page 4" onclick="window.open(this.src, '_blank')">
+                </div>
+                
+                <div class="modal-section">
+                    <h3>🎯 Project Overview</h3>
+                    <p>A comprehensive ride-sharing operations dashboard analyzing trip completion rates, driver performance metrics, regional revenue distribution, and service quality indicators across Egyptian cities.</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <h4>1,000</h4>
+                        <p>Total Trips</p>
+                    </div>
+                    <div class="stat-box">
+                        <h4>83K EGP</h4>
+                        <p>Total Revenue</p>
+                    </div>
+                    <div class="stat-box">
+                        <h4>3.04</h4>
+                        <p>Average Rating</p>
+                    </div>
+                    <div class="stat-box">
+                        <h4>51.57 min</h4>
+                        <p>Avg Delivery Time</p>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <h3>🔍 Key Insights & Analysis</h3>
+                    <ul>
+                        <li>Trip completion rate: 30.8% completed, 36.2% canceled, 33% delayed</li>
+                        <li>Payment methods evenly split: 50.3% Visa vs 49.7% Cash</li>
+                        <li>Al-Agamy region leads with 114 trips and 9.7K revenue</li>
+                        <li>Driver "Khaled" tops performance with 12% of total trips (380 rides)</li>
+                        <li>Scooter vehicles show higher trip volume (514) compared to cars (486)</li>
+                        <li>Average trip cost: 83.38 EGP with consistent pricing across regions</li>
+                        <li>February shows 74.4% decline in trips vs January (744 → 256)</li>
+                    </ul>
+                </div>
+
+                <div class="modal-section">
+                    <h3>🧹 Data Processing & Cleaning</h3>
+                    <ul>
+                        <li>Trip data aggregated from driver app logs using <strong>Power Query</strong></li>
+                        <li>Timestamp conversion and trip duration calculations via <strong>Python (Pandas)</strong></li>
+                        <li>Arabic driver names and region names standardized for analysis</li>
+                        <li>Trip status classification (completed/canceled/delayed) logic implemented</li>
+                        <li>Payment method data cleaned and categorized (Visa/Cash)</li>
+                        <li>Removed incomplete records and test trips from dataset</li>
+                        <li>Created driver performance metrics and regional aggregations</li>
+                        <li>Vehicle type normalization (Scooter vs Car Arabic variants)</li>
+                    </ul>
+                </div>
+
+                <div class="modal-section">
+                    <h3>🛠️ Tools & Technologies Used</h3>
+                    <div class="tools-used">
+                        <span class="tool-badge">Power BI</span>
+                        <span class="tool-badge">Power Query</span>
+                        <span class="tool-badge">Python (Pandas)</span>
+                        <span class="tool-badge">DAX</span>
+                        <span class="tool-badge">KPI Tracking</span>
+                        <span class="tool-badge">Arabic UI/UX</span>
+                        <span class="tool-badge">Figma</span>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <h3>💼 Business Impact</h3>
+                    <p>The dashboard enables operations managers to identify underperforming drivers, optimize regional coverage, and reduce cancellation rates. The 36% cancellation rate signals need for driver training and customer communication improvements. Payment method insights help with cash flow management.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Faculty Dashboard Modal -->
+    <div id="facultyModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="close" onclick="closeModal('faculty')">&times;</span>
+                <h2>🎓 Faculty Analytics Dashboard</h2>
+            </div>
+            <div class="modal-body">
+                <div class="dashboard-preview">
+                    <img src="https://i.ibb.co/fzNCdFMB/2222-page-0001.jpg" alt="Faculty Dashboard Preview">
+                </div>
+                
+                <div class="modal-section">
+                    <h3>🎯 Project Overview</h3>
+                    <p>A comprehensive educational analytics dashboard designed to track faculty performance, student engagement, academic metrics, and institutional effectiveness in higher education settings.</p>
+                </div>
+
+                <div class="modal-section">
+                    <h3>🔍 Key Insights & Analysis</h3>
+                    <ul>
+                        <li>Faculty performance metrics tracking teaching effectiveness and research output</li>
+                        <li>Student enrollment trends and demographic distribution analysis</li>
+                        <li>Course completion rates and academic success indicators</li>
+                        <li>Resource allocation and budget utilization tracking</li>
+                        <li>Department-wise performance comparisons and benchmarking</li>
+                        <li>Time-based trend analysis for strategic planning</li>
+                    </ul>
+                </div>
+
+                <div class="modal-section">
+                    <h3>🧹 Data Processing & Cleaning</h3>
+                    <ul>
+                        <li>Student and faculty data consolidated from university systems using <strong>Power Query</strong></li>
+                        <li>Academic records standardization and validation with <strong>Python (Pandas)</strong></li>
+                        <li>Handled missing grades, incomplete records, and data inconsistencies</li>
+                        <li>Created calculated fields for GPA, completion rates, and performance scores</li>
+                        <li>Date formatting for academic calendars and semester tracking</li>
+                        <li>Department and course code normalization across systems</li>
+                    </ul>
+                </div>
+
+                <div class="modal-section">
+                    <h3>🛠️ Tools & Technologies Used</h3>
+                    <div class="tools-used">
+                        <span class="tool-badge">Power BI</span>
+                        <span class="tool-badge">Power Query</span>
+                        <span class="tool-badge">Python (Pandas)</span>
+                        <span class="tool-badge">DAX</span>
+                        <span class="tool-badge">Educational Analytics</span>
+                        <span class="tool-badge">Figma</span>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <h3>💼 Business Impact</h3>
+                    <p>This dashboard empowers educational administrators to make informed decisions about faculty hiring, course offerings, and resource allocation. The insights help improve student success rates and optimize institutional operations for better academic outcomes.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Modal Functions
+        function openModal(projectId) {
+            const modal = document.getElementById(projectId + 'Modal');
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(projectId) {
+            const modal = document.getElementById(projectId + 'Modal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'all 0.8s ease';
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
